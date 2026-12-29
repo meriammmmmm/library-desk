@@ -1,5 +1,5 @@
-// Change this to your own Docker Hub user name (also in Rollback.Jenkinsfile).
-def IMAGE = 'YOUR_DOCKERHUB_USER/library-desk'
+// The Docker Hub repository (also in Rollback.Jenkinsfile).
+def IMAGE = 'meriam1234/library-desk'
 
 // True while no test, coverage gate or step has failed.
 def isGreen() {
