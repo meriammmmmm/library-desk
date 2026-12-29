@@ -1,6 +1,6 @@
 // Puts an older version back in production, without building anything.
-// Change this to your own Docker Hub user name (also in Jenkinsfile).
-def IMAGE = 'YOUR_DOCKERHUB_USER/library-desk'
+// The Docker Hub repository (also in Jenkinsfile).
+def IMAGE = 'meriam1234/library-desk'
 
 pipeline {
     agent none

@@ -3,7 +3,7 @@
 The librarians of a school use this small web app at the front desk. It tells them when an item is due, how much a late return costs, and whether a member can borrow again. It must be deployed reliably: a wrong rule charges students the wrong fine, and if the app is down, the desk stops working.
 
 - **Author:** YOUR NAME (individual project)
-- **Docker Hub:** https://hub.docker.com/r/YOUR_DOCKERHUB_USER/library-desk/tags
+- **Docker Hub:** https://hub.docker.com/r/meriam1234/library-desk/tags
 - **Reused code:** none. The app uses only the Java 21 standard library, and JUnit 5 for the tests.
 
 ## Addresses
@@ -43,7 +43,7 @@ docker run --rm -p 8083:8080 library-desk:1.0.0
 
 ## Run the pipeline
 
-1. Replace `YOUR_DOCKERHUB_USER` in `Jenkinsfile`, `Rollback.Jenkinsfile` and this file. Commit and push.
+1. The images go to `meriam1234/library-desk`. To use another Docker Hub account, change `IMAGE` in `Jenkinsfile` and `Rollback.Jenkinsfile`.
 2. Start Jenkins, Mailpit and the two agents with `./jenkins/start.sh`.
 3. Open http://localhost:8080. The user is `admin`, and the password is in `jenkins/.env`.
 4. In **Manage Jenkins › Credentials**, add a *Username with password* with the ID `dockerhub`: your Docker Hub user name and a Read & Write token.
