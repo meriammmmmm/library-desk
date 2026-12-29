@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library desk</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; color: #14233b; }
+  form { border-top: 1px solid #c9d3e0; padding: 1rem 0; }
+  h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+  label { display: inline-block; margin: 0 1rem .5rem 0; }
+  input, select, button { font: inherit; padding: .3rem .5rem; }
+  input[type=number] { width: 6rem; }
+  button { background: #00428a; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+  output { display: block; min-height: 1.5rem; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Library desk</h1>
+<p>Version <span id="version">…</span></p>
+
+<form action="/due-date">
+  <h2>When is it due?</h2>
+  <label>Item <select name="type"><option>book</option><option>magazine</option><option>dvd</option></select></label>
+  <label>Borrowed on <input type="date" name="from" required></label>
+  <button>Get due date</button>
+  <output></output>
+</form>
+
+<form action="/fine">
+  <h2>How much is the fine?</h2>
+  <label>Item <select name="type"><option>book</option><option>magazine</option><option>dvd</option></select></label>
+  <label>Days late <input type="number" name="days" min="0" value="10" required></label>
+  <button>Calculate fine</button>
+  <output></output>
+</form>
+
+<form action="/can-borrow">
+  <h2>Can this member borrow?</h2>
+  <label>Current loans <input type="number" name="loans" min="0" value="2" required></label>
+  <label>Unpaid fines, in cents <input type="number" name="unpaid" min="0" value="0" required></label>
+  <button>Check member</button>
+  <output></output>
+</form>
+
+<script>
+  fetch('/version').then(r => r.text()).then(v => { document.getElementById('version').textContent = v; });
+  for (const form of document.forms) {
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const answer = await fetch(form.getAttribute('action') + '?' + new URLSearchParams(new FormData(form)));
+      form.querySelector('output').textContent = await answer.text();
+    });
+  }
+</script>
+</body>
+</html>

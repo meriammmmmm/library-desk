@@ -1,0 +1,12 @@
+blueocean
+configuration-as-code
+coverage
+credentials-binding
+git
+junit
+mailer
+pipeline-stage-view
+prometheus
+timestamper
+workflow-aggregator
+ws-cleanup

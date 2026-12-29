@@ -1,0 +1,239 @@
+{
+  "uid": "library-jenkins",
+  "title": "Jenkins - library-desk",
+  "schemaVersion": 41,
+  "refresh": "15s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "tags": [
+    "jenkins"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Builds by result",
+      "type": "stat",
+      "description": "How many builds ended with each result",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(default_jenkins_builds_success_build_count_total{jenkins_job=\"library-desk\"})",
+          "legendFormat": "success"
+        },
+        {
+          "refId": "B",
+          "expr": "sum(default_jenkins_builds_unstable_build_count_total{jenkins_job=\"library-desk\"})",
+          "legendFormat": "unstable"
+        },
+        {
+          "refId": "C",
+          "expr": "sum(default_jenkins_builds_failed_build_count_total{jenkins_job=\"library-desk\"})",
+          "legendFormat": "failed"
+        },
+        {
+          "refId": "D",
+          "expr": "sum(default_jenkins_builds_aborted_build_count_total{jenkins_job=\"library-desk\"})",
+          "legendFormat": "aborted"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {}
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "success"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "unstable"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "yellow"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "failed"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "aborted"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Change failure rate",
+      "type": "stat",
+      "description": "DORA: an approximation, failed builds divided by all builds",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(default_jenkins_builds_failed_build_count_total{jenkins_job=\"library-desk\"}) / sum(default_jenkins_builds_total_build_count_total{jenkins_job=\"library-desk\"})",
+          "legendFormat": "failed builds"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Duration of the last build",
+      "type": "timeseries",
+      "description": "DORA: part of the lead time for changes. Includes the wait for approval",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "default_jenkins_builds_last_build_duration_milliseconds",
+          "legendFormat": "{{jenkins_job}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "min": 0,
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 4,
+      "title": "Queue and busy executors",
+      "type": "timeseries",
+      "description": "A queue that stays above 0 means that more agents are needed",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 7,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(default_jenkins_executors_queue_length{label=~\"linux|docker\"})",
+          "legendFormat": "waiting in queue"
+        },
+        {
+          "refId": "B",
+          "expr": "sum(default_jenkins_executors_busy{label=~\"linux-agent|docker-agent\"})",
+          "legendFormat": "busy executors"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "options": {}
+    }
+  ]
+}

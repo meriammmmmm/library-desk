@@ -1,0 +1,33 @@
+# Configuration as Code: the settings we would otherwise click in Manage Jenkins.
+jenkins:
+  # The controller never runs a build.
+  numExecutors: 0
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+  nodes:
+    - permanent:
+        name: linux-agent
+        labelString: linux
+        numExecutors: 2
+        remoteFS: /home/jenkins/agent
+        launcher: inbound
+    - permanent:
+        name: docker-agent
+        labelString: linux docker
+        numExecutors: 1
+        remoteFS: /home/jenkins/agent
+        launcher: inbound
+unclassified:
+  location:
+    url: http://localhost:8080/
+    adminAddress: jenkins@library.local
+  mailer:
+    smtpHost: mailpit
+    smtpPort: "1025"

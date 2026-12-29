@@ -1,0 +1,41 @@
+# Started by start.sh, which writes the passwords and secrets to .env (never in Git).
+name: library-ci
+
+services:
+  jenkins:
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD}
+      # Refresh /prometheus every 15 seconds (the default is 120).
+      COLLECTING_METRICS_PERIOD_IN_SECONDS: "15"
+    volumes: ["jenkins_home:/var/jenkins_home"]
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports: ["127.0.0.1:8025:8025"]
+
+  linux-agent:
+    image: jenkins/inbound-agent:latest-jdk21
+    init: true
+    environment:
+      JENKINS_URL: http://jenkins:8080
+      JENKINS_AGENT_NAME: linux-agent
+      JENKINS_SECRET: ${LINUX_AGENT_SECRET:-}
+      JENKINS_WEB_SOCKET: "true"
+
+  docker-agent:
+    build: ../agents
+    init: true
+    user: root
+    environment:
+      JENKINS_URL: http://jenkins:8080
+      JENKINS_AGENT_NAME: docker-agent
+      JENKINS_SECRET: ${DOCKER_AGENT_SECRET:-}
+      JENKINS_WEB_SOCKET: "true"
+    # Full control of Docker: only on your own computer.
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
+volumes:
+  jenkins_home:
